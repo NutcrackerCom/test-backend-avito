@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#087e8b">
+  <meta name="description" content="Бронирование переговорных комнат DEPO Computers">
+  <title>Переговорные · DEPO Computers</title>
+  <link rel="icon" href="/depo-logo.webp" type="image/webp">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a href="/" class="brand" aria-label="DEPO Computers — главная"><span class="logo"><img src="/depo-logo.webp" alt="DEPO Computers"></span></a>
+    <div class="workspace">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+    <nav aria-label="Основная навигация">
+      <button class="nav-item active" data-view="rooms"><span aria-hidden="true">▦</span> Переговорные</button>
+      <button class="nav-item" data-view="bookings"><span aria-hidden="true">▤</span> <span id="bookings-nav-label">Мои бронирования</span></button>
+      <button class="nav-item" data-view="admin" id="admin-nav" hidden><span aria-hidden="true">⚙</span> Управление</button>
+    </nav>
+    <div class="sidebar-bottom"><span class="status-dot"></span> Место для хороших идей<p>Room Booker · DEPO Computers</p></div>
+  </aside>
+  <div class="shell">
+    <header class="topbar"><span class="breadcrumb">Рабочее пространство <span>/</span> <strong id="breadcrumb">Переговорные</strong></span><div class="account"><span id="account-label">Гостевой доступ</span><button class="button small" id="account-button">Войти</button></div></header>
+    <main>
+      <section class="page-heading"><div><p class="eyebrow">DEPO COMPUTERS / ОФИС</p><h1 id="page-title">Пространство для встречи</h1><p id="page-description">Выберите переговорную. Найдите удобное время. Соберитесь вместе.</p></div><span class="heading-mark" aria-hidden="true">↗</span></section>
+      <section id="rooms-view">
+        <div class="welcome" id="guest-banner"><div><strong>Ваша следующая встреча начинается здесь</strong><p>Войдите, чтобы увидеть комнаты и забронировать время.</p></div><button class="button primary" id="welcome-login">Войти в пространство <span aria-hidden="true">→</span></button></div>
+        <div class="filters panel"><label>Дата встречи<input type="date" id="date"></label><label class="search">Поиск переговорной<input type="search" id="search" placeholder="Название или описание"></label><label>Количество участников<input type="number" id="capacity" min="1" placeholder="Любое"></label><span class="timezone">◷ Время в UTC</span></div>
+        <div class="section-bar"><h2>Переговорные <span id="room-count" class="count">0</span></h2><button id="refresh" class="text-button">↻ Обновить</button></div>
+        <p class="inline-error" id="rooms-error" role="alert" hidden></p>
+        <div class="room-grid" id="room-grid"></div>
+        <div class="empty panel" id="rooms-empty"><span class="empty-icon" aria-hidden="true">▦</span><h3>Здесь будут ваши переговорные</h3><p>Войдите в аккаунт, чтобы посмотреть доступные комнаты.</p></div>
+        <div class="footnote"><span>30 минут на один слот</span><span>Бронирование без пересечений</span><span>Все встречи в одном месте</span></div>
+      </section>
+      <section id="bookings-view" hidden><div class="section-bar"><h2 id="bookings-title">Предстоящие встречи</h2><button class="text-button" id="refresh-bookings">↻ Обновить</button></div><p class="inline-error" id="bookings-error" role="alert" hidden></p><div id="booking-list" class="booking-list"></div><div class="pagination" id="pagination" hidden><button class="button" id="prev-page">← Назад</button><span id="page-info"></span><button class="button" id="next-page">Далее →</button></div></section>
+      <section id="admin-view" hidden><div class="admin-grid"><form id="room-form" class="panel admin-form"><p class="eyebrow">01 / ПЕРЕГОВОРНАЯ</p><h2>Добавить комнату</h2><label>Название<input name="name" required maxlength="200" placeholder="Например, Орион"></label><label>Описание<textarea name="description" rows="3" placeholder="Расположение и особенности комнаты"></textarea></label><label>Вместимость<input name="capacity" type="number" min="1" required placeholder="Количество человек"></label><button class="button primary" type="submit">Создать переговорную</button><p class="form-message" role="status"></p></form><form id="schedule-form" class="panel admin-form"><p class="eyebrow">02 / РАСПИСАНИЕ</p><h2>Настроить доступность</h2><label>Переговорная<select name="roomId" id="schedule-room" required><option value="">Выберите комнату</option></select></label><fieldset><legend>Рабочие дни</legend><div class="weekdays"><label><input type="checkbox" name="day" value="1" checked>Пн</label><label><input type="checkbox" name="day" value="2" checked>Вт</label><label><input type="checkbox" name="day" value="3" checked>Ср</label><label><input type="checkbox" name="day" value="4" checked>Чт</label><label><input type="checkbox" name="day" value="5" checked>Пт</label><label><input type="checkbox" name="day" value="6">Сб</label><label><input type="checkbox" name="day" value="7">Вс</label></div></fieldset><div class="time-fields"><label>С (UTC)<input type="time" name="startTime" value="09:00" required step="1800"></label><label>До (UTC)<input type="time" name="endTime" value="18:00" required step="1800"></label></div><p class="hint">Слоты создаются на 30 дней. Существующее расписание изменить нельзя.</p><button class="button primary" type="submit">Создать расписание</button><p class="form-message" role="status"></p></form></div></section>
+    </main><footer>DEPO Computers <span>Пространство для совместной работы</span></footer>
+  </div>
+  <dialog id="auth-dialog"><form id="auth-form" class="dialog-content"><button type="button" class="close" data-close="auth-dialog" aria-label="Закрыть">×</button><p class="eyebrow">ДОБРО ПОЖАЛОВАТЬ</p><h2 id="auth-title">Вход в пространство</h2><p class="hint">Ваши переговорные и встречи — в одном месте.</p><div class="auth-tabs"><button type="button" class="selected" data-auth="login">Вход</button><button type="button" data-auth="register">Регистрация</button></div><label>Рабочая почта<input type="email" name="email" autocomplete="username" required placeholder="name@company.ru"></label><label>Пароль<input type="password" name="password" id="password" autocomplete="current-password" required maxlength="72"></label><p id="auth-error" class="inline-error" role="alert" hidden></p><button type="submit" class="button primary full" id="auth-submit">Войти</button><details class="demo"><summary>Тестовый доступ</summary><p class="hint">Общие тестовые аккаунты для локальной демонстрации.</p><div><button type="button" class="button small" data-demo="user">Пользователь</button><button type="button" class="button small" data-demo="admin">Администратор</button></div></details></form></dialog>
+  <dialog id="slot-dialog"><div class="dialog-content"><button class="close" data-close="slot-dialog" aria-label="Закрыть">×</button><p class="eyebrow">НОВАЯ ВСТРЕЧА</p><h2 id="slot-room-name"></h2><p id="slot-date" class="hint"></p><p class="inline-error" id="slots-error" role="alert" hidden></p><div id="slot-list" class="slot-list"></div><form id="booking-form"><label class="checkbox"><input type="checkbox" id="conference">Создать ссылку на видеоконференцию</label><div class="booking-summary" id="booking-summary">Выберите свободное время</div><button class="button primary full" id="book-submit" type="submit" disabled>Забронировать переговорную</button></form></div></dialog>
+  <dialog id="cancel-dialog"><form id="cancel-form" class="dialog-content"><button type="button" class="close" data-close="cancel-dialog" aria-label="Закрыть">×</button><p class="eyebrow">МОИ ВСТРЕЧИ</p><h2>Отменить бронирование?</h2><p class="hint">Переговорная станет доступна другим сотрудникам.</p><p class="inline-error" id="cancel-error" role="alert" hidden></p><button type="submit" class="button primary full">Да, отменить встречу</button></form></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
